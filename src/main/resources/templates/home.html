@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+
+<main>
+    <section class="shell pt-5">
+        <div class="hero">
+            <img th:src="@{/images/hero.webp}" alt="Black A-frame cabin in the forest at dusk" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="chip light"><span th:replace="~{fragments/icons :: pin}"></span> TANAY</span>
+                <h1 class="hero-title">Uncover the hidden<br>gem of the East.</h1>
+                <p class="hero-copy">
+                    Escape to our bespoke Black Cabin, nestled in the heart of Tanay's pristine forest.
+                    Perfect for couples and small families &mdash; find comfort and reset in nature's embrace.
+                </p>
+                <div class="hero-actions">
+                    <a th:href="@{/book}" class="btn-amber">Reserve your stay
+                        <span th:replace="~{fragments/icons :: arrowRight}"></span></a>
+                    <a th:href="@{/gallery}" class="btn-light">View gallery</a>
+                    <span class="rating">
+                        <span th:replace="~{fragments/icons :: star}"></span>
+                        <strong th:text="${cabin.rating}">5.0</strong>
+                        <span class="muted">&middot; <span th:text="${cabin.reviews}">2</span> reviews</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card stat"><span class="stat-icon" th:replace="~{fragments/icons :: users}"></span>
+                <div><div class="stat-title">3 guests</div><div class="muted small">Couples &amp; small families</div></div></div>
+            <div class="card stat"><span class="stat-badge">1</span>
+                <div><div class="stat-title">1 bedroom</div><div class="muted small" th:text="${cabin.beds}">1 queen bed</div></div></div>
+            <div class="card stat"><span class="stat-badge">1</span>
+                <div><div class="stat-title">1 bath</div><div class="muted small">Plus outdoor shower</div></div></div>
+        </div>
+    </section>
+
+    <section class="shell section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">WHY STAY HERE</p>
+                <h2 class="section-title">Small cabin.<br>Big reset.</h2>
+            </div>
+            <p class="muted section-aside">Made for slow mornings, forest air, and evenings around the grill.</p>
+        </div>
+        <div class="cards-3">
+            <article class="card overflow-hidden">
+                <div class="media"><img th:src="@{/images/hero.webp}" alt="Forest setting" loading="lazy"></div>
+                <div class="card-body"><h3 class="card-title">Forest setting</h3>
+                    <p class="muted">Tucked into Tanay's forest, surrounded by greenery and fresh mountain air.</p></div>
+            </article>
+            <article class="card overflow-hidden">
+                <div class="media"><img th:src="@{/images/bbq.webp}" alt="Outdoor dining and BBQ grill" loading="lazy"></div>
+                <div class="card-body"><h3 class="card-title">Outdoor dining with BBQ grill</h3>
+                    <p class="muted">A grill and outdoor dining area for cooking and eating surrounded by nature.</p></div>
+            </article>
+            <article class="card overflow-hidden">
+                <div class="media"><img th:src="@{/images/interior.webp}" alt="Bedroom and small kitchen" loading="lazy"></div>
+                <div class="card-body"><h3 class="card-title">Rustic touches</h3>
+                    <p class="muted">A small kitchen and an outdoor shower round out the cabin's off-the-grid feel.</p></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="shell band-grid">
+            <div>
+                <span class="rating"><span th:replace="~{fragments/icons :: star}"></span>
+                    <strong th:text="${cabin.rating}">5.0</strong>
+                    <span class="muted">&middot; <span th:text="${cabin.reviews}">2</span> reviews</span></span>
+                <h2 class="section-title">What this place offers</h2>
+                <div class="amenities">
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">Kitchen</div><div class="muted small">Small kitchen for simple meals</div></div></div>
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">Paid parking</div><div class="muted small">On the premises</div></div></div>
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">Outdoor shower</div><div class="muted small">Private forest shower</div></div></div>
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">BBQ grill</div><div class="muted small">Outdoor dining + grill</div></div></div>
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">Mountain air</div><div class="muted small">Fresh, cool, quiet</div></div></div>
+                    <div class="amenity"><span class="amenity-icon" th:replace="~{fragments/icons :: check}"></span>
+                        <div><div class="amenity-title">Forest setting</div><div class="muted small">Surrounded by greenery</div></div></div>
+                </div>
+            </div>
+            <div class="card card-body self-start">
+                <h3 class="card-title with-icon"><span th:replace="~{fragments/icons :: shield}"></span> House rules</h3>
+                <ul class="rules">
+                    <li><span th:replace="~{fragments/icons :: check}"></span>
+                        <span th:text="|Check-in after ${settings.checkInTime} · check-out by ${settings.checkOutTime}|">Check-in after 2:00 PM</span></li>
+                    <li><span th:replace="~{fragments/icons :: check}"></span>
+                        <span th:text="|Maximum ${settings.maxGuests} guests|">Maximum 3 guests</span></li>
+                    <li><span th:replace="~{fragments/icons :: check}"></span><span>No smoking inside the cabin</span></li>
+                    <li><span th:replace="~{fragments/icons :: check}"></span><span>Quiet hours after 10:00 PM</span></li>
+                    <li><span th:replace="~{fragments/icons :: check}"></span><span>Leave the grill and outdoor area tidy</span></li>
+                    <li><span th:replace="~{fragments/icons :: check}"></span><span>Message the host for late arrivals</span></li>
+                </ul>
+                <p class="muted small mt-4">Hosted by <span th:text="${cabin.host}">Mary Grace</span>. Exact address is shared after booking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shell section">
+        <div class="cta">
+            <div>
+                <p class="eyebrow light">READY WHEN YOU ARE</p>
+                <h2 class="section-title light">Your forest reset<br>is one booking away.</h2>
+                <p class="cta-copy">From <span th:text="${fmt.money(settings.baseRate)}">&#8369;4,500</span> / night &middot;
+                    Cleaning <span th:text="${fmt.money(settings.cleaningFee)}">&#8369;500</span> &middot;
+                    <span th:text="${settings.serviceFeePct}">10</span>% service fee.</p>
+            </div>
+            <div class="cta-actions">
+                <a th:href="@{/book}" class="btn-amber">Reserve dates
+                    <span th:replace="~{fragments/icons :: arrowRight}"></span></a>
+                <a th:href="${cabin.airbnb}" target="_blank" rel="noopener noreferrer" class="btn-light">View on Airbnb</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: mobileBar}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

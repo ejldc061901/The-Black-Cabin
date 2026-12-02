@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/blackcabin}
+    username: ${DB_USERNAME:blackcabin}
+    password: ${DB_PASSWORD:blackcabin}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+blackcabin:
+  seed-demo-data: true
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:local-dev-only}
+  payments:
+    fake:
+      enabled: true
+  security:
+    secure-cookies: false
+    hsts: false

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title th:text="${title} + ' - The Black Cabin'">The Black Cabin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="header(active)" class="site-header">
+    <div class="shell header-inner">
+        <a th:href="@{/}" class="brand" aria-label="Go to home">
+            <span class="brand-mark">B</span>
+            <span class="brand-text">
+                <span class="brand-name"><span th:text="${cabin.name}">The Black Cabin</span>
+                    <span class="accent" th:text="${cabin.by}">by Arellanos</span></span>
+                <span class="brand-sub"><span th:text="${cabin.location}">Tanay, Philippines</span> &bull; Entire cabin</span>
+            </span>
+        </a>
+        <nav aria-label="Main" class="main-nav">
+            <a th:href="@{/}" class="nav-link" th:classappend="${active == 'home'} ? 'tab-active' : ''">Home</a>
+            <a th:href="@{/gallery}" class="nav-link" th:classappend="${active == 'gallery'} ? 'tab-active' : ''">Gallery</a>
+            <a th:href="@{/book}" class="nav-link" th:classappend="${active == 'book'} ? 'tab-active' : ''">Book now</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/admin}" class="nav-link"
+               th:classappend="${active == 'admin'} ? 'tab-active' : ''">Admin</a>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="nav-link nav-button">Logout</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="flash" class="shell">
+    <p th:if="${message}" class="notice notice-ok" role="status" th:text="${message}"></p>
+    <p th:if="${error}" class="notice notice-err" role="alert" th:text="${error}"></p>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="shell footer-inner">
+        <div>
+            <div class="footer-brand"><span th:text="${cabin.name}">The Black Cabin</span>
+                <span class="accent" th:text="${cabin.by}">by Arellanos</span></div>
+            <p class="muted footer-copy">
+                Entire cabin in <span th:text="${cabin.location}">Tanay, Philippines</span>.
+                Hosted by <span th:text="${cabin.host}">Mary Grace</span>.
+                Sleeps 3 &bull; 1 bedroom &bull; <span th:text="${cabin.beds}">1 queen bed</span> &bull; 1 bath.
+            </p>
+        </div>
+        <a th:href="${cabin.airbnb}" target="_blank" rel="noopener noreferrer" class="footer-link">
+            View on Airbnb
+            <span th:replace="~{fragments/icons :: external}"></span>
+        </a>
+    </div>
+    <div class="footer-bottom" th:text="|© ${year} ${cabin.name} ${cabin.by}|">
+        © The Black Cabin
+    </div>
+</footer>
+
+<div th:fragment="mobileBar" class="mobile-bar">
+    <span><strong th:text="${fmt.money(settings.baseRate)}">&#8369;4,500</strong><span class="muted"> / night</span></span>
+    <a th:href="@{/book}" class="btn-amber small">Reserve</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gallery')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('gallery')}"></header>
+
+<main class="shell section">
+    <p class="eyebrow">GALLERY</p>
+    <h1 class="section-title">Four views,<br>one quiet cabin.</h1>
+
+    <div class="gallery-grid" id="gallery-grid">
+        <button type="button" class="gallery-card card" data-lightbox
+                data-src="/images/hero.webp" data-title="The Black A-Frame at Dusk">
+            <img th:src="@{/images/hero.webp}" alt="The Black A-Frame at Dusk" loading="lazy" data-full>
+            <span class="gallery-tag">EXTERIOR</span>
+            <span class="gallery-meta"><strong>The Black A-Frame at Dusk</strong>
+                <span class="muted small">Charcoal timber, warm light, and the forest closing in.</span></span>
+        </button>
+        <button type="button" class="gallery-card card" data-lightbox
+                data-src="/images/interior.webp" data-title="Bedroom + Small Kitchen">
+            <img th:src="@{/images/interior.webp}" alt="Bedroom and small kitchen" loading="lazy" data-full>
+            <span class="gallery-tag">INTERIOR</span>
+            <span class="gallery-meta"><strong>Bedroom + Small Kitchen</strong>
+                <span class="muted small">A quiet sleeping nook beside a compact kitchen.</span></span>
+        </button>
+        <button type="button" class="gallery-card card" data-lightbox
+                data-src="/images/bbq.webp" data-title="Outdoor Dining + BBQ Grill">
+            <img th:src="@{/images/bbq.webp}" alt="Outdoor dining and BBQ grill" loading="lazy" data-full>
+            <span class="gallery-tag">OUTDOORS</span>
+            <span class="gallery-meta"><strong>Outdoor Dining + BBQ Grill</strong>
+                <span class="muted small">Long table, open air, grill ready.</span></span>
+        </button>
+        <button type="button" class="gallery-card card" data-lightbox
+                data-src="/images/shower.webp" data-title="Outdoor Shower">
+            <img th:src="@{/images/shower.webp}" alt="Outdoor shower" loading="lazy" data-full>
+            <span class="gallery-tag">OUTDOORS</span>
+            <span class="gallery-meta"><strong>Outdoor Shower</strong>
+                <span class="muted small">A private rinse in the forest air.</span></span>
+        </button>
+
+        <button type="button" class="gallery-card card" data-lightbox
+                th:each="photo : ${photos}"
+                th:attr="data-src=${photo.url},data-title=${photo.caption}">
+            <img th:src="${photo.url}" th:alt="${photo.caption}" loading="lazy" data-full>
+            <span class="gallery-tag" th:text="${photo.tag}">CABIN</span>
+            <span class="gallery-meta"><strong th:text="${photo.caption}">Cabin photo</strong></span>
+        </button>
+    </div>
+
+    <a th:href="@{/book}" class="btn-amber mt-6">Book this cabin</a>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+        <div class="lightbox-inner">
+            <div class="lightbox-top">
+                <strong id="lightbox-title">Photo</strong>
+                <button type="button" class="icon-button" id="lightbox-close" aria-label="Close">&times;</button>
+            </div>
+            <img id="lightbox-image" alt="">
+            <div class="lightbox-actions">
+                <button type="button" class="btn-light" id="lightbox-prev">
+                    <span th:replace="~{fragments/icons :: chevronLeft}"></span> Prev</button>
+                <button type="button" class="btn-light" id="lightbox-next">Next
+                    <span th:replace="~{fragments/icons :: chevronRight}"></span></button>
+            </div>
+        </div>
+    </dialog>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: mobileBar}"></div>
+<script th:src="@{/js/gallery.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

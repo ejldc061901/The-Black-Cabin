@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Book now')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('book')}"></header>
+
+<main class="shell section">
+    <p class="eyebrow">BOOK NOW</p>
+    <h1 class="section-title">Reserve your stay</h1>
+    <p class="muted mt-2"><span th:text="${cabin.location}">Tanay, Philippines</span> &middot; Entire cabin &middot;
+        Hosted by <span th:text="${cabin.host}">Mary Grace</span></p>
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <form th:action="@{/book}" th:object="${form}" method="post" class="booking-grid mt-6">
+        <div class="booking-main">
+            <section class="card card-body">
+                <h2 class="card-title with-icon"><span th:replace="~{fragments/icons :: calendar}"></span> Dates &amp; guests</h2>
+                <div class="form-grid three">
+                    <div class="field">
+                        <label for="checkIn">Check-in</label>
+                        <input id="checkIn" type="date" th:field="*{checkIn}" th:attr="min=${today}">
+                        <p class="field-error" th:if="${#fields.hasErrors('checkIn')}" th:errors="*{checkIn}"></p>
+                    </div>
+                    <div class="field">
+                        <label for="checkOut">Check-out</label>
+                        <input id="checkOut" type="date" th:field="*{checkOut}" th:attr="min=${today}">
+                        <p class="field-error" th:if="${#fields.hasErrors('checkOut')}" th:errors="*{checkOut}"></p>
+                    </div>
+                    <div class="field">
+                        <label for="guests">Guests (max <span th:text="${maxGuests}">3</span>)</label>
+                        <select id="guests" th:field="*{guests}">
+                            <option th:each="n : ${#numbers.sequence(1, maxGuests)}" th:value="${n}"
+                                    th:text="${n == 1 ? '1 guest' : n + ' guests'}">2 guests</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('guests')}" th:errors="*{guests}"></p>
+                    </div>
+                </div>
+                <p class="availability" id="availability" th:if="${availability != null}"
+                   th:classappend="${availability.ok} ? 'ok' : 'bad'">
+                    <span th:if="${availability.ok}" th:text="|Available for ${quote.nights} night(s)|">Available</span>
+                    <span th:unless="${availability.ok}">
+                        <span th:text="${availability.reason}">Some nights are taken.</span>
+                        <span th:if="${!#lists.isEmpty(availability.conflicts)}"> (
+                            <span th:each="c : ${availability.conflicts}" th:text="${fmt.iso(c)} + ' '"></span>)</span>
+                    </span>
+                </p>
+            </section>
+
+            <section class="card card-body">
+                <h2 class="card-title">Guest details</h2>
+                <div class="form-grid two">
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input id="name" type="text" th:field="*{name}" autocomplete="name">
+                        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone</label>
+                        <input id="phone" type="tel" th:field="*{phone}" autocomplete="tel" placeholder="0917 000 0000">
+                        <p class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></p>
+                    </div>
+                    <div class="field span-2">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" th:field="*{email}" autocomplete="email">
+                        <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                    </div>
+                    <div class="field span-2">
+                        <label for="notes">Notes for host (optional)</label>
+                        <input id="notes" type="text" th:field="*{notes}" placeholder="Arrival time, celebration...">
+                        <p class="field-error" th:if="${#fields.hasErrors('notes')}" th:errors="*{notes}"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card card-body">
+                <h2 class="card-title">Payment method</h2>
+                <div class="payment-grid" th:if="${!#lists.isEmpty(paymentMethods)}" role="radiogroup"
+                     aria-label="Payment method">
+                    <label class="payment-option" th:each="m : ${paymentMethods}">
+                        <input type="radio" th:field="*{paymentProvider}" th:value="${m.provider()}">
+                        <span>
+                            <strong th:text="${m.label}">GCash / Maya / Card</strong>
+                            <span class="muted small" th:text="${m.description}">Philippine wallets</span>
+                        </span>
+                    </label>
+                </div>
+                <p class="notice notice-err" th:if="${#lists.isEmpty(paymentMethods)}">
+                    No payment methods are configured. Set PayMongo or Stripe credentials to accept bookings.
+                </p>
+                <p class="field-error" th:if="${#fields.hasErrors('paymentProvider')}" th:errors="*{paymentProvider}"></p>
+
+                <label class="check-row mt-4">
+                    <input type="checkbox" th:field="*{agree}">
+                    <span>I agree to the house rules: check-in after <span th:text="${settings.checkInTime}">2:00 PM</span>;
+                        check-out by <span th:text="${settings.checkOutTime}">11:00 AM</span>; quiet hours after 10:00 PM.</span>
+                </label>
+                <p class="field-error" th:if="${#fields.hasErrors('agree')}" th:errors="*{agree}"></p>
+
+                <div class="notice notice-err" th:if="${#fields.hasGlobalErrors()}" role="alert">
+                    <p th:each="err : ${#fields.globalErrors()}" th:text="${err}">Booking error</p>
+                </div>
+
+                <button type="submit" class="btn-amber w-full mt-4">
+                    <span th:if="${quote != null}" id="submit-total" th:text="|Reserve - ${fmt.money(quote.total)}|">Reserve</span>
+                    <span th:if="${quote == null}">Reserve</span>
+                </button>
+                <p class="muted small center mt-3">
+                    <span th:replace="~{fragments/icons :: lock}"></span>
+                    You will be redirected to the payment provider to complete the booking.
+                </p>
+            </section>
+        </div>
+
+        <aside class="card card-body booking-aside">
+            <div class="eyebrow muted">PRICE DETAILS</div>
+            <div class="price-head"><span th:text="${fmt.money(settings.baseRate)}">&#8369;4,500</span>
+                <span class="muted small"> / night</span></div>
+            <img th:src="@{/images/hero.webp}" alt="" class="aside-image">
+            <dl class="price-list" id="quote-list" th:if="${quote != null}" th:attr="data-base-rate=${settings.baseRate}">
+                <div><dt id="q-rate-label" th:text="|${fmt.money(settings.baseRate)} x ${quote.nights} night(s)|">Rate</dt>
+                    <dd id="q-subtotal" th:text="${fmt.money(quote.subtotal)}">&#8369;9,000</dd></div>
+                <div><dt>Cleaning fee</dt><dd id="q-cleaning" th:text="${fmt.money(quote.cleaning)}">&#8369;500</dd></div>
+                <div><dt th:text="|Service fee (${settings.serviceFeePct}%)|">Service fee</dt>
+                    <dd id="q-service" th:text="${fmt.money(quote.service)}">&#8369;900</dd></div>
+                <div class="price-total"><dt>Total (PHP)</dt><dd id="q-total" th:text="${fmt.money(quote.total)}">&#8369;10,400</dd></div>
+            </dl>
+        </aside>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/booking.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

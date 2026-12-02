@@ -1,0 +1,13 @@
+{
+  "name": "black-cabin-booking",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build tooling for the Black Cabin Spring Boot + Thymeleaf app",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/main/resources/static/css/input.css -o ./src/main/resources/static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/main/resources/static/css/input.css -o ./src/main/resources/static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

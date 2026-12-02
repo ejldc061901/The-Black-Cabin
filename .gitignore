@@ -1,0 +1,4 @@
+**/oracleJdk-27/
+**/node_modules/
+target/
+.mvn/
