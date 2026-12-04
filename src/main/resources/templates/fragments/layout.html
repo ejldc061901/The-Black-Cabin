@@ -13,10 +13,8 @@
 <header th:fragment="header(active)" class="site-header">
     <div class="shell header-inner">
         <a th:href="@{/}" class="brand" aria-label="Go to home">
-            <span class="brand-mark">B</span>
-            <span class="brand-text">
-                <span class="brand-name"><span th:text="${cabin.name}">The Black Cabin</span>
-                    <span class="accent" th:text="${cabin.by}">by Arellanos</span></span>
+<span class="brand-text">
+<img th:src="@{/images/black-cabin-logo.png}" alt="The Black Cabin by Arellanos" width="170">
                 <span class="brand-sub"><span th:text="${cabin.location}">Tanay, Philippines</span> &bull; Entire cabin</span>
             </span>
         </a>

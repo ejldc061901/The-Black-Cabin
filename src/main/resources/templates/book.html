@@ -116,7 +116,7 @@
             <div class="eyebrow muted">PRICE DETAILS</div>
             <div class="price-head"><span th:text="${fmt.money(settings.baseRate)}">&#8369;4,500</span>
                 <span class="muted small"> / night</span></div>
-            <img th:src="@{/images/hero.webp}" alt="" class="aside-image">
+            <img th:src="@{/images/cabin/01-exterior/02_a-frame-facade-dusk.jpg}" alt="" class="aside-image">
             <dl class="price-list" id="quote-list" th:if="${quote != null}" th:attr="data-base-rate=${settings.baseRate}">
                 <div><dt id="q-rate-label" th:text="|${fmt.money(settings.baseRate)} x ${quote.nights} night(s)|">Rate</dt>
                     <dd id="q-subtotal" th:text="${fmt.money(quote.subtotal)}">&#8369;9,000</dd></div>
